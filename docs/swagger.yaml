@@ -1,0 +1,1001 @@
+basePath: /
+definitions:
+  model.APIAlumniListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/model.Alumni'
+        type: array
+      success:
+        type: boolean
+    type: object
+  model.APIAlumniResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.Alumni'
+      success:
+        type: boolean
+    type: object
+  model.APICreateAlumniResponse:
+    properties:
+      alumni:
+        $ref: '#/definitions/model.Alumni'
+      message:
+        type: string
+    type: object
+  model.APIFileListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/model.FileUploadResponse'
+        type: array
+      success:
+        type: boolean
+    type: object
+  model.APIFileResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.FileUploadResponse'
+      success:
+        type: boolean
+    type: object
+  model.APIFileUploadResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.FileUploadResponse'
+      message:
+        type: string
+    type: object
+  model.APILoginResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.LoginResponse'
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  model.APIPekerjaanListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/model.Pekerjaan'
+        type: array
+      success:
+        type: boolean
+    type: object
+  model.APIPekerjaanResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.Pekerjaan'
+      success:
+        type: boolean
+    type: object
+  model.APIRegisterResponse:
+    properties:
+      data:
+        $ref: '#/definitions/model.User'
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  model.Alumni:
+    properties:
+      alamat:
+        type: string
+      angkatan:
+        type: integer
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      jurusan:
+        type: string
+      nama:
+        type: string
+      nim:
+        type: string
+      no_telepon:
+        type: string
+      tahun_lulus:
+        type: integer
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  model.CreateAlumniRequest:
+    properties:
+      alamat:
+        type: string
+      angkatan:
+        type: integer
+      email:
+        type: string
+      jurusan:
+        type: string
+      nama:
+        type: string
+      nim:
+        type: string
+      no_telepon:
+        type: string
+      tahun_lulus:
+        type: integer
+      user_id:
+        type: string
+    type: object
+  model.CreatePekerjaanRequest:
+    properties:
+      alumni_id:
+        type: string
+      bidang_industri:
+        type: string
+      deskripsi_pekerjaan:
+        type: string
+      gaji_range:
+        type: string
+      lokasi_kerja:
+        type: string
+      nama_perusahaan:
+        type: string
+      posisi_jabatan:
+        type: string
+      status_pekerjaan:
+        type: string
+      tanggal_mulai_kerja:
+        type: string
+      tanggal_selesai_kerja:
+        type: string
+    type: object
+  model.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  model.FileType:
+    enum:
+    - foto
+    - sertifikat
+    type: string
+    x-enum-varnames:
+    - FileTypeFoto
+    - FileTypeSertifikat
+  model.FileUploadResponse:
+    properties:
+      alumni_id:
+        description: Opsional
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      mime_type:
+        type: string
+      original_name:
+        type: string
+      saved_path:
+        type: string
+      size:
+        type: integer
+      type:
+        $ref: '#/definitions/model.FileType'
+      user_id:
+        type: string
+    type: object
+  model.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  model.LoginResponse:
+    properties:
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/model.User'
+    type: object
+  model.Pekerjaan:
+    properties:
+      alumni_id:
+        type: string
+      bidang_industri:
+        type: string
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      deleted_by:
+        type: integer
+      deskripsi_pekerjaan:
+        type: string
+      gaji_range:
+        type: string
+      id:
+        type: string
+      lokasi_kerja:
+        type: string
+      nama_perusahaan:
+        type: string
+      posisi_jabatan:
+        type: string
+      status_pekerjaan:
+        type: string
+      tanggal_mulai_kerja:
+        type: string
+      tanggal_selesai_kerja:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.RegisterRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      role:
+        type: string
+      username:
+        type: string
+    type: object
+  model.SuccessResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  model.UpdateAlumniRequest:
+    properties:
+      alamat:
+        type: string
+      angkatan:
+        type: integer
+      email:
+        type: string
+      jurusan:
+        type: string
+      nama:
+        type: string
+      nim:
+        type: string
+      no_telepon:
+        type: string
+      tahun_lulus:
+        type: integer
+    type: object
+  model.UpdatePekerjaanRequest:
+    properties:
+      bidang_industri:
+        type: string
+      deskripsi_pekerjaan:
+        type: string
+      gaji_range:
+        type: string
+      lokasi_kerja:
+        type: string
+      nama_perusahaan:
+        type: string
+      posisi_jabatan:
+        type: string
+      status_pekerjaan:
+        type: string
+      tanggal_mulai_kerja:
+        type: string
+      tanggal_selesai_kerja:
+        type: string
+    type: object
+  model.User:
+    properties:
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      role:
+        type: string
+      username:
+        type: string
+    type: object
+host: localhost:3000
+info:
+  contact: {}
+  description: API untuk mengelola data alumni, pekerjaan, dll.
+  title: API Alumni
+  version: "1.0"
+paths:
+  /api/alumni:
+    get:
+      description: Mengambil daftar semua profil alumni
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Daftar alumni
+          schema:
+            $ref: '#/definitions/model.APIAlumniListResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengambil data alumni
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Dapatkan semua data alumni
+      tags:
+      - Alumni
+    post:
+      consumes:
+      - application/json
+      description: Membuat profil alumni baru, terhubung dengan UserID
+      parameters:
+      - description: Data Alumni Baru
+        in: body
+        name: alumni
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreateAlumniRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Alumni created successfully
+          schema:
+            $ref: '#/definitions/model.APICreateAlumniResponse'
+        "400":
+          description: Invalid request body / data wajib tidak diisi
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan Admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "409":
+          description: Alumni dengan user ID / NIM / Email tersebut sudah ada
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengecek atau membuat data alumni
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Buat data alumni baru
+      tags:
+      - Alumni
+  /api/alumni/{id}:
+    delete:
+      description: Menghapus data alumni berdasarkan ID. Memerlukan hak akses Admin.
+      parameters:
+      - description: Alumni ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Alumni berhasil dihapus
+          schema:
+            $ref: '#/definitions/model.SuccessResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan Admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Alumni tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal menghapus data alumni
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Hapus data alumni
+      tags:
+      - Alumni
+    get:
+      description: Mengambil satu data alumni berdasarkan ID unik alumni
+      parameters:
+      - description: Alumni ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Alumni ditemukan
+          schema:
+            $ref: '#/definitions/model.APIAlumniResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Alumni tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengambil data
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Dapatkan data alumni by ID
+      tags:
+      - Alumni
+    put:
+      consumes:
+      - application/json
+      description: Memperbarui data alumni berdasarkan ID. Memerlukan hak akses Admin.
+      parameters:
+      - description: Alumni ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data Update Alumni
+        in: body
+        name: alumni
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateAlumniRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: alumni berhasil di update
+          schema:
+            $ref: '#/definitions/model.SuccessResponse'
+        "400":
+          description: Request body tidak valid
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan Admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Alumni tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal memperbarui data alumni
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Update data alumni
+      tags:
+      - Alumni
+  /api/file/{file_id}:
+    delete:
+      description: Menghapus file berdasarkan ID unik file. Memerlukan hak akses pemilik
+        user atau admin.
+      parameters:
+      - description: File ID
+        in: path
+        name: file_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: File berhasil dihapus
+          schema:
+            $ref: '#/definitions/model.SuccessResponse'
+        "400":
+          description: File ID diperlukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Akses ditolak (Bukan user pemilik atau admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: File tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengambil atau menghapus data file
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Hapus file by File ID (User/Admin)
+      tags:
+      - File
+    get:
+      description: Mengambil metadata satu file spesifik berdasarkan ID unik file.
+      parameters:
+      - description: File ID
+        in: path
+        name: file_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: File metadata
+          schema:
+            $ref: '#/definitions/model.APIFileResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: File tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengambil data file
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Dapatkan metadata file by File ID
+      tags:
+      - File
+  /api/pekerjaan:
+    get:
+      description: Mengambil daftar semua data pekerjaan dari semua alumni.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Daftar semua pekerjaan
+          schema:
+            $ref: '#/definitions/model.APIPekerjaanListResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengambil data pekerjaan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Dapatkan semua data pekerjaan
+      tags:
+      - Pekerjaan
+    post:
+      consumes:
+      - application/json
+      description: Menambahkan data pekerjaan baru yang terhubung ke ID alumni. Memerlukan
+        hak akses Admin.
+      parameters:
+      - description: Data Pekerjaan Baru
+        in: body
+        name: pekerjaan
+        required: true
+        schema:
+          $ref: '#/definitions/model.CreatePekerjaanRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Pekerjaan berhasil dibuat
+          schema:
+            $ref: '#/definitions/model.APIPekerjaanResponse'
+        "400":
+          description: Request body tidak valid, data wajib tidak diisi, atau format
+            AlumniID/tanggal salah
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan Admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Alumni dengan ID tersebut tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengecek data alumni atau Gagal menyimpan data pekerjaan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Buat data pekerjaan baru
+      tags:
+      - Pekerjaan
+  /api/pekerjaan/{id}:
+    delete:
+      description: Menghapus data pekerjaan berdasarkan ID unik pekerjaan. Memerlukan
+        hak akses Admin.
+      parameters:
+      - description: Pekerjaan ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Pekerjaan berhasil dihapus
+          schema:
+            $ref: '#/definitions/model.SuccessResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan Admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Pekerjaan tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal hapus pekerjaan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Hapus data pekerjaan
+      tags:
+      - Pekerjaan
+    get:
+      description: Mengambil satu data pekerjaan berdasarkan ID unik pekerjaan.
+      parameters:
+      - description: Pekerjaan ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Pekerjaan ditemukan
+          schema:
+            $ref: '#/definitions/model.APIPekerjaanResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Pekerjaan tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengambil data
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Dapatkan data pekerjaan by ID
+      tags:
+      - Pekerjaan
+    put:
+      consumes:
+      - application/json
+      description: Memperbarui data pekerjaan berdasarkan ID unik pekerjaan. Memerlukan
+        hak akses Admin.
+      parameters:
+      - description: Pekerjaan ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data Update Pekerjaan
+        in: body
+        name: pekerjaan
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdatePekerjaanRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Pekerjaan berhasil diupdate
+          schema:
+            $ref: '#/definitions/model.SuccessResponse'
+        "400":
+          description: Request body tidak valid atau format tanggal salah
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan Admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Pekerjaan tidak ditemukan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal update pekerjaan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Update data pekerjaan
+      tags:
+      - Pekerjaan
+  /api/pekerjaan/alumni/{alumni_id}:
+    get:
+      description: Mengambil daftar semua pekerjaan yang terhubung ke satu Alumni
+        ID. Memerlukan hak akses Admin.
+      parameters:
+      - description: Alumni ID
+        in: path
+        name: alumni_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Daftar pekerjaan ditemukan
+          schema:
+            $ref: '#/definitions/model.APIPekerjaanListResponse'
+        "400":
+          description: Format AlumniID tidak valid
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan Admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengambil data pekerjaan
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Dapatkan daftar pekerjaan by Alumni ID
+      tags:
+      - Pekerjaan
+  /api/user/{user_id}/files:
+    get:
+      description: Mengambil daftar semua file (foto, sertifikat) milik user. Memerlukan
+        hak akses pemilik user atau admin.
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Daftar file
+          schema:
+            $ref: '#/definitions/model.APIFileListResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan user pemilik atau admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal mengambil data file
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Dapatkan semua file metadata by User ID (User/Admin)
+      tags:
+      - File
+  /api/user/{user_id}/foto:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload/mengganti foto profil untuk user_id tertentu. Memerlukan
+        hak akses pemilik user atau admin.
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: File foto (jpg/png, max 1MB)
+        in: formData
+        name: foto
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: File berhasil diupload
+          schema:
+            $ref: '#/definitions/model.APIFileUploadResponse'
+        "400":
+          description: Bad request (form field, ukuran, atau tipe file salah)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan user pemilik atau admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal menyimpan file atau error server lainnya
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Upload foto profil (User/Admin)
+      tags:
+      - File
+  /api/user/{user_id}/sertifikat:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload/mengganti file sertifikat (PDF) untuk user_id tertentu.
+        Memerlukan hak akses pemilik user atau admin.
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: File sertifikat (pdf, max 2MB)
+        in: formData
+        name: sertifikat
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: File berhasil diupload
+          schema:
+            $ref: '#/definitions/model.APIFileUploadResponse'
+        "400":
+          description: Bad request (form field, ukuran, tipe file salah, atau profil
+            alumni belum ada)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Unauthorized (Token tidak valid)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "403":
+          description: Forbidden (Bukan user pemilik atau admin)
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal menyimpan file atau error server lainnya
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Upload sertifikat (User/Admin)
+      tags:
+      - File
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Autentikasi user dan dapatkan token JWT
+      parameters:
+      - description: Credentials
+        in: body
+        name: credentials
+        required: true
+        schema:
+          $ref: '#/definitions/model.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Login Berhasil
+          schema:
+            $ref: '#/definitions/model.APILoginResponse'
+        "400":
+          description: Request body tidak valid
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "401":
+          description: Username atau password salah
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Error server
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Login user
+      tags:
+      - Auth
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Membuat akun user baru (default role 'user')
+      parameters:
+      - description: Data Registrasi
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/model.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User berhasil didaftarkan
+          schema:
+            $ref: '#/definitions/model.APIRegisterResponse'
+        "400":
+          description: Request body tidak valid
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "409":
+          description: Username atau email sudah terdaftar
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Gagal membuat user
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Register user baru
+      tags:
+      - Auth
+schemes:
+- http
+securityDefinitions:
+  ApiKeyAuth:
+    description: '"Masukkan ''Bearer'' diikuti spasi dan token."'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
